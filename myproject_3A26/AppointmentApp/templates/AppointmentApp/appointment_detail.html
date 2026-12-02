@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Détail rendez-vous</title></head>
+<body>
+  <h1>Rendez-vous du {{ appointment.appointment_date|date:"d/m/Y H:i" }}</h1>
+  <p>Patient : {{ appointment.patient }}</p>
+  <p>Médecin : {{ appointment.doctor }}</p>
+  <p>Durée : {{ appointment.duration_minutes }} minutes</p>
+  <p>Statut : {{ appointment.get_status_display }}</p>
+  <p>Motif : {{ appointment.reason }}</p>
+  {% if appointment.prescription %}
+    <p><a href="{{ appointment.prescription.url }}">Ordonnance PDF</a></p>
+  {% else %}
+    <p>Aucune ordonnance</p>
+  {% endif %}
+  <a href="{% url 'liste_rendez_vous' %}">Retour aux rendez-vous</a>
+</body>
+</html>
